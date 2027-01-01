@@ -218,6 +218,14 @@ class _AuthScreenState extends State<AuthScreen> {
                               ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                               : Text(_isLogin ? 'Shuru Karein' : 'Account Banayein (+500 🪙)'),
                         ),
+                        if (app.isLoading) ...[
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Server connect ho raha hai... (pehli baar ~50 sec lag sakte hain)',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                          ),
+                        ],
                         const SizedBox(height: 14),
                         const Row(
                           children: [

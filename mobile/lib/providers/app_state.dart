@@ -12,7 +12,7 @@ class AppState extends ChangeNotifier {
 
   UserModel? currentUser;
   String? token;
-  String serverUrl = 'http://10.0.2.2:3000';
+  String serverUrl = ApiService.defaultBaseUrl;
 
   String selectedLanguage = 'all';
   String selectedTopic = 'All';
@@ -29,7 +29,13 @@ class AppState extends ChangeNotifier {
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
-    serverUrl = prefs.getString('server_url') ?? 'http://10.0.2.2:3000';
+    final savedUrl = prefs.getString('server_url');
+    if (savedUrl == null || savedUrl.isEmpty || savedUrl.contains('10.0.2.2')) {
+      serverUrl = ApiService.defaultBaseUrl;
+      await prefs.setString('server_url', serverUrl);
+    } else {
+      serverUrl = savedUrl;
+    }
     token = prefs.getString('auth_token');
     selectedLanguage = prefs.getString('selected_lang') ?? 'all';
     api.baseUrl = serverUrl;
