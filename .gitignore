@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+.env
+*.log
+
+# Flutter / Android
+mobile/.dart_tool/
+mobile/.flutter-plugins*
+mobile/.packages
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+*.apk
+*.aab
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/

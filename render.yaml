@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: baatcheet-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DAILY_BONUS_COINS
+        value: "100"
+      - key: DEFAULT_SIGNUP_COINS
+        value: "500"
+      - key: MAX_ROOM_SEATS
+        value: "8"
